@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hilalan Global Export - Premium Indonesian products for international buyers. Coffee, spices, batik & handicrafts. Fast worldwide shipping.">
+    <title>Hilalan Global Export | Premium Indonesian Products for the World</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --tw-color-primary: #0f766e;
+        }
+        
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(15, 118, 110, 0.85), rgba(15, 118, 110, 0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(15 118 110);
+        }
+        
+        .flag {
+            animation: wave 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="tail-container">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-5">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-teal-700 rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner">
+                        🌍
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight text-teal-800">Hilalan Global</h1>
+                        <p class="text-[10px] text-teal-600 -mt-1 font-medium">EXPORT • INDONESIA</p>
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#home" onclick="smoothScrollTo('home')" class="hover:text-teal-700 transition-colors">Home</a>
+                    <a href="#shop" onclick="smoothScrollTo('shop')" class="hover:text-teal-700 transition-colors">Shop</a>
+                    <a href="#about" onclick="smoothScrollTo('about')" class="hover:text-teal-700 transition-colors">Our Story</a>
+                    <a href="#export" onclick="smoothScrollTo('export')" class="hover:text-teal-700 transition-colors">Why Indonesia?</a>
+                    <a href="#contact" onclick="smoothScrollTo('contact')" class="hover:text-teal-700 transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Language -->
+                    <div class="flex border rounded-full overflow-hidden text-xs font-medium">
+                        <button onclick="switchLanguage('en')" class="px-4 py-1 bg-teal-700 text-white">EN</button>
+                        <button onclick="switchLanguage('id')" class="px-4 py-1 hover:bg-gray-100">ID</button>
+                    </div>
+
+                    <!-- Cart -->
+                    <button onclick="toggleCart()" class="flex items-center gap-2 relative hover:text-teal-700 transition-colors">
+                        <i class="fa-solid fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-teal-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                        <span class="hidden md:block font-medium">Cart</span>
+                    </button>
+
+                    <!-- Mobile menu -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-6 py-4">
+            <div class="flex flex-col gap-4 text-sm font-medium">
+                <a href="#home" onclick="smoothScrollTo('home');toggleMobileMenu()" class="py-2">Home</a>
+                <a href="#shop" onclick="smoothScrollTo('shop');toggleMobileMenu()" class="py-2">Shop</a>
+                <a href="#about" onclick="smoothScrollTo('about');toggleMobileMenu()" class="py-2">Our Story</a>
+                <a href="#export" onclick="smoothScrollTo('export');toggleMobileMenu()" class="py-2">Why Indonesia?</a>
+                <a href="#contact" onclick="smoothScrollTo('contact');toggleMobileMenu()" class="py-2">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg text-white py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md text-white text-sm font-medium px-5 py-2 rounded-3xl border border-white/30">
+                        <i class="fa-solid fa-globe flag"></i>
+                        SHIPPING TO 87 COUNTRIES
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl font-bold leading-none tracking-tighter">
+                        Premium Indonesian<br>Products, Delivered<br>to Your Doorstep
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl max-w-md text-white/90">
+                        From the volcanic soils of West Java to the world. 
+                        Fresh coffee, authentic batik, organic spices &amp; more.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a onclick="document.getElementById('shop').scrollIntoView({ behavior: 'smooth' })" 
+                           class="bg-white text-teal-800 hover:bg-amber-300 px-10 py-4 rounded-3xl font-semibold text-lg flex items-center gap-3 transition-all">
+                            SHOP NOW <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        
+                        <a href="#export" onclick="smoothScrollTo('export')" 
+                           class="border-2 border-white hover:bg-white hover:text-teal-800 px-8 py-4 rounded-3xl font-medium text-lg flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            SEE EXPORT ADVANTAGE
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-8 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-star text-amber-400"></i>
+                            <div>
+                                <div class="font-bold">4.98/5</div>
+                                <div class="text-white/70">from 1,284 buyers</div>
+                            </div>
+                        </div>
+                        <div class="h-6 w-px bg-white/30"></div>
+                        <div>🌱 Carbon Negative</div>
+                        <div class="h-6 w-px bg-white/30"></div>
+                        <div>🔒 Secure Payments</div>
+                    </div>
+                </div>
+                
+                <!-- Trust badges -->
+                <div class="hidden md:flex flex-col justify-center items-end gap-6">
+                    <div class="bg-white/10 backdrop-blur-md px-8 py-5 rounded-3xl flex items-center gap-4 text-white">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Visa_Logo.svg/2560px-Visa_Logo.svg.png" alt="Visa" class="h-8">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/2560px-Mastercard_2019_logo.svg.png" alt="Mastercard" class="h-8">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Stripe_Logo.svg/2560px-Stripe_Logo.svg.png" alt="Stripe" class="h-8">
+                    </div>
+                    <div class="text-sm font-medium flex items-center gap-3">
+                        <span class="bg-green-400 text-green-900 px-3 py-1 rounded-2xl text-xs font-bold">IN STOCK • READY TO SHIP</span>
+                        <span>📦 3–7 days to USA • EU • Australia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="shop" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="uppercase text-teal-700 text-sm font-bold tracking-[1px]">INTERNATIONAL COLLECTION</span>
+                    <h2 class="text-4xl font-bold text-gray-900">Featured Products for Global Buyers</h2>
+                </div>
+                <a onclick="document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });alert('In real website this would link to full catalog. For now, enjoy the demo!')" 
+                   class="text-teal-700 hover:underline font-medium flex items-center gap-2">
+                    VIEW ALL PRODUCTS <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="product-grid">
+                <!-- Products populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-8">
+                        <span class="px-4 py-2 bg-teal-100 text-teal-700 rounded-3xl text-sm font-medium">EST. 2025 • BANDUNG, WEST JAVA</span>
+                        <h2 class="text-4xl font-bold leading-tight mt-6">From our family farm in Bandung to your table and wardrobe worldwide</h2>
+                        <p class="mt-8 text-lg text-gray-600">Hi, I'm Hilalan. Together with my team in West Java, we source only the highest quality Indonesian products and export them directly to you — cutting out middlemen for better prices and fresher goods.</p>
+                        <div class="mt-10 flex items-center gap-8">
+                            <div class="text-center">
+                                <div class="text-5xl font-bold text-teal-700">87</div>
+                                <div class="text-sm text-gray-500">Countries served</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-5xl font-bold text-teal-700">4.9k</div>
+                                <div class="text-sm text-gray-500">Happy customers</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-5xl font-bold text-teal-700">100%</div>
+                                <div class="text-sm text-gray-500">Traceable supply</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7">
+                    <div class="bg-gray-100 rounded-3xl p-8 md:p-12 grid grid-cols-2 gap-6">
+                        <div class="bg-white rounded-3xl p-6 shadow">
+                            <i class="fa-solid fa-leaf text-4xl text-emerald-500 mb-4"></i>
+                            <h4 class="font-semibold">Sustainable Farming</h4>
+                            <p class="text-sm text-gray-500 mt-2">All products are grown and crafted using traditional methods that protect our environment.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow">
+                            <i class="fa-solid fa-truck text-4xl text-teal-500 mb-4"></i>
+                            <h4 class="font-semibold">Direct Export</h4>
+                            <p class="text-sm text-gray-500 mt-2">We handle customs, documentation, and international shipping so you don’t have to.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow">
+                            <i class="fa-solid fa-shield-halved text-4xl text-amber-500 mb-4"></i>
+                            <h4 class="font-semibold">100% Money Back</h4>
+                            <p class="text-sm text-gray-500 mt-2">Not satisfied? Return within 30 days — even internationally.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow">
+                            <i class="fa-solid fa-headset text-4xl text-purple-500 mb-4"></i>
+                            <h4 class="font-semibold">English Support</h4>
+                            <p class="text-sm text-gray-500 mt-2">24/7 WhatsApp &amp; email support in English for our international customers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPORT ADVANTAGE -->
+    <section id="export" class="py-20 bg-gradient-to-br from-teal-700 to-teal-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold">Why international buyers choose Hilalan Global</h2>
+                <p class="mt-4 text-teal-200 max-w-xl mx-auto">Indonesia’s natural advantages + modern export standards = unbeatable value for you.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 text-center">
+                    <div class="text-6xl mb-6">☕</div>
+                    <h3 class="font-bold text-2xl">World-class quality at factory price</h3>
+                    <p class="mt-4 opacity-80">No middlemen. Direct from Bandung farms and artisans.</p>
+                    <div class="mt-8 text-xs uppercase font-medium border border-white/30 rounded-3xl py-3 px-8 inline-block">Up to 60% cheaper than EU/US equivalents</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 text-center">
+                    <div class="text-6xl mb-6">📦</div>
+                    <h3 class="font-bold text-2xl">Fast &amp; transparent shipping</h3>
+                    <p class="mt-4 opacity-80">DHL/FedEx partners. Track your order in real time from Indonesia to your country.</p>
+                    <div class="mt-8 flex justify-center gap-4 text-2xl">
+                        <i class="fa-solid fa-dhl"></i>
+                        <i class="fa-solid fa-fedex"></i>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 text-center">
+                    <div class="text-6xl mb-6">🌍</div>
+                    <h3 class="font-bold text-2xl">Built for international buyers</h3>
+                    <p class="mt-4 opacity-80">USD pricing • English support • VAT-free for B2B • Easy customs paperwork included.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-3xl font-bold mb-10">What our international customers say</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow">
+                    <div class="flex gap-1 text-amber-400 mb-6">★★★★★</div>
+                    <p class="italic">"The best coffee I've ever had. Arrived in perfect condition to California in just 5 days. Thank you Hilalan!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-orange-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Sarah Mitchell</div>
+                            <div class="text-xs text-gray-500">San Francisco, USA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow">
+                    <div class="flex gap-1 text-amber-400 mb-6">★★★★★</div>
+                    <p class="italic">"Beautiful batik scarves. My customers in Berlin love them. Fast shipping and excellent communication."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Lukas Berger</div>
+                            <div class="text-xs text-gray-500">Berlin, Germany</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow">
+                    <div class="flex gap-1 text-amber-400 mb-6">★★★★☆</div>
+                    <p class="italic">"Spices are incredibly aromatic. Will reorder for my restaurant in Sydney. Highly recommended!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-cyan-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Emma Thompson</div>
+                            <div class="text-xs text-gray-500">Sydney, Australia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & CTA -->
+    <section id="contact" class="py-20 bg-teal-800 text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold">Ready to import premium Indonesian goods?</h2>
+            <p class="mt-4 text-teal-200 max-w-md mx-auto">Talk to us today. We reply within 2 hours during business days.</p>
+            
+            <div class="mt-12 flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="https://wa.me/6281234567890?text=Hi%20Hilalan%20Global%2C%20I%27m%20interested%20in%20your%20export%20products" 
+                   target="_blank"
+                   class="flex-1 md:flex-none bg-white text-teal-800 hover:bg-amber-300 px-12 py-6 rounded-3xl font-semibold text-xl inline-flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    CHAT ON WHATSAPP
+                </a>
+                
+                <button onclick="fakeAIChat()" 
+                        class="flex-1 md:flex-none border-2 border-white hover:bg-white hover:text-teal-800 px-12 py-6 rounded-3xl font-semibold text-xl inline-flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-robot"></i>
+                    TALK TO OUR AI ASSISTANT
+                </button>
+                
+                <a href="mailto:export@hilalanglobal.com" 
+                   class="flex-1 md:flex-none border-2 border-white px-12 py-6 rounded-3xl font-semibold text-xl">
+                    SEND EMAIL
+                </a>
+            </div>
+            
+            <p class="mt-10 text-teal-300 text-sm">📍 Bandung, West Java, Indonesia • 🌐 Ships worldwide • 💳 Pay in USD, EUR, GBP</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-12 gap-8">
+            <div class="md:col-span-4">
+                <div class="flex items-center gap-3 text-white mb-6">
+                    <div class="w-10 h-10 bg-teal-700 rounded-2xl flex items-center justify-center text-3xl">🌍</div>
+                    <h3 class="font-bold text-2xl">Hilalan Global Export</h3>
+                </div>
+                <p class="max-w-xs">Direct exporter of premium Indonesian products. Built with ❤️ in Bandung for the world.</p>
+                <p class="mt-8 text-xs">© 2026 Hilalan Global. All Rights Reserved.</p>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="font-semibold text-white mb-4">SHOP</div>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-white">Coffee Beans</a></li>
+                    <li><a href="#" class="hover:text-white">Batik Fashion</a></li>
+                    <li><a href="#" class="hover:text-white">Organic Spices</a></li>
+                    <li><a href="#" class="hover:text-white">Handicrafts</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="font-semibold text-white mb-4">COMPANY</div>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-white">About Us</a></li>
+                    <li><a href="#" class="hover:text-white">Our Farms</a></li>
+                    <li><a href="#" class="hover:text-white">Export Process</a></li>
+                    <li><a href="#" class="hover:text-white">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="font-semibold text-white mb-4">SUPPORT</div>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-white">Track Order</a></li>
+                    <li><a href="#" class="hover:text-white">Shipping Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Returns</a></li>
+                    <li><a href="#" class="hover:text-white">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="font-semibold text-white mb-4">FOLLOW US</div>
+                <div class="flex gap-6 text-2xl">
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+                <p class="mt-8 text-xs">Made with Grok AI • Ready for real business</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SIMPLE CART MODAL -->
+    <div onclick="if(event.target.id === 'cartModal') toggleCart()" id="cartModal" class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-end md:items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-md md:rounded-3xl rounded-t-3xl p-8 max-h-[85vh] overflow-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl font-bold">Your Cart</h3>
+                <button onclick="toggleCart()" class="text-3xl leading-none">×</button>
+            </div>
+            <div id="cart-items" class="space-y-6 mb-8"></div>
+            
+            <div class="border-t pt-6">
+                <div class="flex justify-between text-lg mb-2">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold">$0.00</span>
+                </div>
+                <div class="flex justify-between text-sm text-gray-500 mb-6">
+                    <span>Shipping (estimated)</span>
+                    <span class="text-green-600">Calculated at checkout</span>
+                </div>
+                <button onclick="checkout()" 
+                        class="w-full bg-teal-700 text-white py-5 rounded-3xl font-bold text-xl">PROCEED TO CHECKOUT</button>
+                <p class="text-center text-xs text-gray-400 mt-6">🔒 Secure checkout powered by Stripe</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI CHAT POPUP (demo) -->
+    <div onclick="if(event.target.id === 'aiModal') closeAIChat()" id="aiModal" class="hidden fixed bottom-6 right-6 z-[10000] flex flex-col">
+        <div class="bg-white shadow-2xl rounded-3xl w-96 max-h-[520px] flex flex-col">
+            <div class="bg-teal-700 text-white px-6 py-4 rounded-t-3xl flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-robot text-2xl"></i>
+                    <div>
+                        <div class="font-medium">Hilalan AI Assistant</div>
+                        <div class="text-xs opacity-75">Ask anything about our export products</div>
+                    </div>
+                </div>
+                <button onclick="closeAIChat()" class="text-2xl leading-none">×</button>
+            </div>
+            
+            <div id="ai-messages" class="flex-1 p-6 overflow-auto space-y-6 text-sm">
+                <!-- populated by JS -->
+            </div>
+            
+            <div class="p-4 border-t flex gap-3">
+                <input id="ai-input" type="text" placeholder="Type your question..." 
+                       class="flex-1 bg-gray-100 rounded-3xl px-6 py-4 focus:outline-none text-sm"
+                       onkeydown="if(event.keyCode===13) sendAIChat()">
+                <button onclick="sendAIChat()" class="w-12 h-12 bg-teal-700 text-white rounded-3xl flex items-center justify-center">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script init
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#0f766e'
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Sample products (easy to edit)
+        const products = [
+            {
+                id: 1,
+                name: "Premium Bandung Arabica Coffee",
+                price: 18.5,
+                unit: "1kg",
+                img: "https://picsum.photos/id/1015/600/600",
+                desc: "Single-origin, volcanic soil. Medium roast. Perfect for espresso & pour-over."
+            },
+            {
+                id: 2,
+                name: "Handcrafted Batik Silk Scarf",
+                price: 28,
+                unit: "1 pc",
+                img: "https://picsum.photos/id/1005/600/600",
+                desc: "Traditional Parang motif. 100% silk. Hand-dyed in Bandung."
+            },
+            {
+                id: 3,
+                name: "Organic Indonesian Spice Set",
+                price: 12.9,
+                unit: "6 jars",
+                img: "https://picsum.photos/id/201/600/600",
+                desc: "Nutmeg, cloves, cinnamon, turmeric, ginger & galangal."
+            },
+            {
+                id: 4,
+                name: "Teak Wood Carving Set",
+                price: 45,
+                unit: "3 pcs",
+                img: "https://picsum.photos/id/251/600/600",
+                desc: "Hand-carved by local artisans. Eco-friendly teak from sustainable forests."
+            }
+        ]
+        
+        let cart = []
+        
+        // Render products
+        function renderProducts() {
+            const container = document.getElementById('product-grid')
+            container.innerHTML = ''
+            
+            products.forEach(product => {
+                const cardHTML = `
+                <div class="product-card bg-white rounded-3xl overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img src="\( {product.img}" alt=" \){product.name}" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-white text-teal-700 text-xs font-bold px-3 py-1 rounded-3xl shadow">Ships worldwide</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-lg">${product.name}</h4>
+                                <p class="text-xs text-gray-500">${product.unit}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold text-2xl">\[ {product.price}</div>
+                                <div class="text-xs text-green-600">USD</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-3 line-clamp-2">${product.desc}</p>
+                        
+                        <button onclick="addToCart(${product.id})" 
+                                class="mt-6 w-full py-3.5 bg-teal-700 hover:bg-teal-800 text-white rounded-3xl font-semibold flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            ADD TO CART
+                        </button>
+                    </div>
+                </div>`
+                container.innerHTML += cardHTML
+            })
+        }
+        
+        function addToCart(id) {
+            const product = products.find(p => p.id === id)
+            const existing = cart.find(item => item.id === id)
+            
+            if (existing) {
+                existing.quantity++
+            } else {
+                cart.push({ ...product, quantity: 1 })
+            }
+            
+            updateCartCount()
+            
+            // Toast
+            const toast = document.createElement('div')
+            toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:#0f766e; color:white; padding:16px 24px; border-radius:9999px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2); display:flex; align-items:center; gap:12px; z-index:99999'
+            toast.innerHTML = `✅ <span class="font-medium">${product.name} added to cart</span>`
+            document.body.appendChild(toast)
+            
+            setTimeout(() => toast.remove(), 2800)
+        }
+        
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count')
+            let totalItems = 0
+            cart.forEach(item => totalItems += item.quantity)
+            countEl.textContent = totalItems
+        }
+        
+        function toggleCart() {
+            const modal = document.getElementById('cartModal')
+            const container = document.getElementById('cart-items')
+            const subtotalEl = document.getElementById('cart-subtotal')
+            
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden')
+                modal.classList.add('flex')
+                
+                container.innerHTML = ''
+                
+                if (cart.length === 0) {
+                    container.innerHTML = `<div class="text-center py-12 text-gray-400">Your cart is empty.<br>Start adding products above!</div>`
+                    subtotalEl.textContent = '$0.00'
+                    return
+                }
+                
+                let subtotal = 0
+                
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity
+                    subtotal += itemTotal
+                    
+                    container.innerHTML += `
+                    <div class="flex gap-4">
+                        <img src="${item.img}" class="w-16 h-16 object-cover rounded-2xl">
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <div class="font-medium">${item.name}</div>
+                                <div class="font-semibold"> \]{(item.price * item.quantity).toFixed(2)}</div>
+                            </div>
+                            <div class="text-xs text-gray-500">${item.unit} × ${item.quantity}</div>
+                            <div class="flex justify-between mt-4">
+                                <button onclick="changeQuantity(${index}, -1)" class="text-teal-700 text-xl w-8 h-8 border rounded-2xl flex items-center justify-center">-</button>
+                                <button onclick="changeQuantity(${index}, 1)" class="text-teal-700 text-xl w-8 h-8 border rounded-2xl flex items-center justify-center">+</button>
+                                <button onclick="removeFromCart(${index})" class="text-red-500 text-sm">Remove</button>
+                            </div>
+                        </div>
+                    </div>`
+                })
+                
+                subtotalEl.textContent = `$${subtotal.toFixed(2)}`
+            } else {
+                modal.classList.add('hidden')
+                modal.classList.remove('flex')
+            }
+        }
+        
+        function changeQuantity(index, change) {
+            cart[index].quantity += change
+            if (cart[index].quantity < 1) cart.splice(index, 1)
+            toggleCart() // refresh
+            updateCartCount()
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1)
+            toggleCart()
+            updateCartCount()
+        }
+        
+        function checkout() {
+            toggleCart()
+            setTimeout(() => {
+                alert("🎉 Thank you! (Demo) In a real website this would open Stripe checkout with international payment options.\n\nYour order has been simulated successfully!")
+                cart = []
+                updateCartCount()
+            }, 800)
+        }
+        
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        // Smooth scroll helper
+        function smoothScrollTo(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' })
+        }
+        
+        // Fake language switch
+        function switchLanguage(lang) {
+            if (lang === 'id') {
+                alert("🌐 Bahasa Indonesia coming soon! Saat ini website dalam bahasa Inggris untuk target buyer luar negeri.\n\nIngin versi lengkap bahasa Indonesia juga? Beri tahu saya di chat!")
+            } else {
+                alert("✅ Switched to English (default for international customers)")
+            }
+        }
+        
+        // AI Chat Demo
+        function fakeAIChat() {
+            document.getElementById('aiModal').classList.remove('hidden')
+            document.getElementById('aiModal').classList.add('flex')
+            
+            const messagesContainer = document.getElementById('ai-messages')
+            messagesContainer.innerHTML = `
+            <div class="flex gap-3">
+                <div class="w-8 h-8 bg-teal-100 text-teal-700 rounded-2xl flex items-center justify-center flex-shrink-0">🤖</div>
+                <div class="bg-gray-100 rounded-3xl rounded-tl-none px-5 py-4 max-w-[80%]">
+                    Hi! I'm Hilalan's AI assistant. How can I help you with our export products today?<br><br>Examples: "How long is shipping to USA?" or "Tell me about your coffee"
+                </div>
+            </div>`
+        }
+        
+        function closeAIChat() {
+            const modal = document.getElementById('aiModal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        function sendAIChat() {
+            const input = document.getElementById('ai-input')
+            const value = input.value.trim()
+            if (!value) return
+            
+            const messagesContainer = document.getElementById('ai-messages')
+            
+            // User message
+            messagesContainer.innerHTML += `
+            <div class="flex justify-end">
+                <div class="bg-teal-700 text-white rounded-3xl rounded-tr-none px-5 py-4 max-w-[75%]">
+                    ${value}
+                </div>
+            </div>`
+            
+            input.value = ''
+            messagesContainer.scrollTop = messagesContainer.scrollHeight
+            
+            // Simulate AI thinking
+            setTimeout(() => {
+                let reply = ''
+                
+                if (value.toLowerCase().includes('shipping') || value.toLowerCase().includes('kirim')) {
+                    reply = 'Shipping to USA, Europe & Australia usually takes 3–7 business days via DHL/FedEx. We provide full tracking number!'
+                } else if (value.toLowerCase().includes('coffee') || value.toLowerCase().includes('kopi')) {
+                    reply = 'Our Bandung Arabica is grown at 1,400m altitude. Medium roast, low acidity, chocolate notes. Best seller! $18.5/kg with free sample for orders over $200.'
+                } else if (value.toLowerCase().includes('price') || value.toLowerCase().includes('harga')) {
+                    reply = 'All prices are in USD and include export packaging. Bulk orders (100kg+) get special wholesale pricing. Want a quotation?'
+                } else {
+                    reply = 'Great question! Our team can give you a full personalized quote within 1 hour. Would you like me to connect you to a human export specialist via WhatsApp?'
+                }
+                
+                messagesContainer.innerHTML += `
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 bg-teal-100 text-teal-700 rounded-2xl flex items-center justify-center flex-shrink-0">🤖</div>
+                    <div class="bg-gray-100 rounded-3xl rounded-tl-none px-5 py-4 max-w-[80%]">${reply}</div>
+                </div>`
+                messagesContainer.scrollTop = messagesContainer.scrollHeight
+            }, 1200)
+        }
+        
+        // Initialize everything
+        window.onload = function() {
+            initializeTailwind()
+            renderProducts()
+            console.log('%c✅ Website Hilalan Global Export sudah dibuat oleh Grok AI!', 'color:#0f766e; font-size:18px; font-weight:bold')
+        }
+    </script>
+</body>
+</html>
